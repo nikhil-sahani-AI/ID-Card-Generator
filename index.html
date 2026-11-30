@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID Card Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap">
+
+<!-- CSS ka link -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>ID Card Maker</h1>
+  <p>School, college, employee and teacher cards, each with its own QR code.</p>
+</header>
+
+<main class="app">
+  <section class="panel" aria-label="Card details">
+    <div class="group">
+      <h2>Card type</h2>
+      <div class="seg" id="typeTabs"></div>
+    </div>
+
+    <div class="group">
+      <h2>Template</h2>
+      <div class="tpls" id="tplList"></div>
+    </div>
+
+    <form id="form" autocomplete="off" onsubmit="return false">
+      <div class="group">
+        <h2>Institute</h2>
+        <div class="grid" id="gInst"></div>
+        <div class="grid">
+          <div class="fld full">
+            <label for="logoIn">Logo (optional)</label>
+            <input type="file" id="logoIn" accept="image/*">
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2>Person</h2>
+        <div class="grid">
+          <div class="fld full">
+            <label for="photoIn">Photo</label>
+            <input type="file" id="photoIn" accept="image/*">
+          </div>
+        </div>
+        <div class="grid" id="gPerson"></div>
+      </div>
+
+      <div class="group">
+        <h2 id="typeHead">Details</h2>
+        <div class="grid" id="gType"></div>
+      </div>
+
+      <div class="group">
+        <h2>Contact and validity</h2>
+        <div class="grid" id="gContact"></div>
+      </div>
+
+      <button type="button" class="btn ghost" id="clearBtn">Clear all fields</button>
+    </form>
+  </section>
+
+  <section class="stage" aria-label="Card preview">
+    <div class="actions">
+      <button type="button" class="btn" id="dlFront">Download front</button>
+      <button type="button" class="btn" id="dlBack">Download back</button>
+      <button type="button" class="btn primary" id="printBtn">Print both sides</button>
+    </div>
+    <div class="faces" id="faces">
+      <div class="slot"><span class="cap">Front</span><div id="front"></div></div>
+      <div class="slot"><span class="cap">Back</span><div id="back"></div></div>
+    </div>
+  </section>
+</main>
+
+<!-- QR aur download ki libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<!-- JS ka link (hamesha sabse last me) -->
+<script src="script.js"></script>
+</body>
+</html>
